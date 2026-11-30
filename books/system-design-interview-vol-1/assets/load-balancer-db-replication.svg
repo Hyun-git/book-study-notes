@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="820" viewBox="0 0 1500 820" role="img" aria-labelledby="title desc">
+  <title id="title">로드 밸런서와 데이터베이스 복제 구조</title>
+  <desc id="desc">클라이언트가 DNS에서 로드 밸런서의 공개 주소를 받고, 로드 밸런서가 건강한 웹 서버에 요청을 분산합니다. 웹 서버는 쓰기를 주 데이터베이스에, 읽기를 읽기 복제본에 보내며 주 데이터베이스는 복제본으로 변경 사항을 전달합니다.</desc>
+  <defs>
+    <marker id="blue-arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M1,1 L11,6 L1,11 z" fill="#2563a6"/></marker>
+    <marker id="teal-arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M1,1 L11,6 L1,11 z" fill="#138577"/></marker>
+    <marker id="orange-arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M1,1 L11,6 L1,11 z" fill="#c56a2b"/></marker>
+    <marker id="purple-arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M1,1 L11,6 L1,11 z" fill="#7356a8"/></marker>
+    <style>
+      .title { font: 700 30px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif; fill: #17324d; }
+      .subtitle { font: 400 17px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif; fill: #506579; }
+      .node-title { font: 700 19px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif; fill: #17324d; }
+      .node-sub { font: 400 14px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif; fill: #5e7183; }
+      .small { font: 600 14px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif; fill: #314d66; }
+      .label { font: 600 15px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif; }
+      .foot { font: 400 15px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif; fill: #415b72; }
+    </style>
+  </defs>
+  <rect width="1500" height="820" rx="24" fill="#f4f8fc"/>
+  <text class="title" x="60" y="58">로드 밸런서와 데이터베이스 복제</text>
+  <text class="subtitle" x="60" y="90">읽기는 복제본으로 나눌 수 있고, 쓰기는 주 데이터베이스로 보냅니다.</text>
+
+  <rect x="60" y="150" width="220" height="112" rx="16" fill="#e8f1ff" stroke="#a9c8eb" stroke-width="2"/>
+  <text class="node-title" x="170" y="192" text-anchor="middle">클라이언트</text>
+  <text class="node-sub" x="170" y="220" text-anchor="middle">브라우저 / 앱</text>
+
+  <rect x="380" y="150" width="230" height="112" rx="16" fill="#edf6ff" stroke="#b6d1eb" stroke-width="2"/>
+  <text class="node-title" x="495" y="192" text-anchor="middle">DNS</text>
+  <text class="node-sub" x="495" y="220" text-anchor="middle">로드 밸런서 주소 조회</text>
+
+  <line x1="280" y1="184" x2="380" y2="184" stroke="#2563a6" stroke-width="3" marker-end="url(#blue-arrow)"/>
+  <text class="small" x="330" y="169" text-anchor="middle">도메인 조회</text>
+  <line x1="380" y1="232" x2="280" y2="232" stroke="#138577" stroke-width="3" marker-end="url(#teal-arrow)"/>
+  <text class="small" x="330" y="254" text-anchor="middle">공개 IP 응답</text>
+
+  <rect x="650" y="140" width="280" height="132" rx="18" fill="#fff3e8" stroke="#edc49f" stroke-width="2"/>
+  <text class="node-title" x="790" y="184" text-anchor="middle">로드 밸런서</text>
+  <text class="node-sub" x="790" y="212" text-anchor="middle">인터넷 연결 공개 IP</text>
+  <text class="node-sub" x="790" y="237" text-anchor="middle">건강한 서버 대상으로 라우팅</text>
+
+  <path d="M280 262 C360 350 530 350 650 272" fill="none" stroke="#2563a6" stroke-width="3" marker-end="url(#blue-arrow)"/>
+  <rect x="380" y="314" width="178" height="30" rx="10" fill="#f4f8fc"/>
+  <text class="label" x="469" y="334" text-anchor="middle" fill="#2563a6">HTTP(S) 요청</text>
+
+  <path d="M700 272 C630 400 430 400 250 262" fill="none" stroke="#138577" stroke-width="3" marker-end="url(#teal-arrow)"/>
+  <rect x="385" y="354" width="180" height="30" rx="10" fill="#f4f8fc"/>
+  <text class="label" x="475" y="374" text-anchor="middle" fill="#0d7468">HTTP(S) 응답</text>
+
+  <rect x="1010" y="120" width="420" height="220" rx="20" fill="#eaf6f2" stroke="#9dcfc2" stroke-width="2"/>
+  <text class="node-title" x="1220" y="156" text-anchor="middle">웹 서버 풀</text>
+  <text class="node-sub" x="1220" y="180" text-anchor="middle">사설 IP · 접근 규칙 적용</text>
+  <rect x="1040" y="205" width="165" height="92" rx="14" fill="#ffffff" stroke="#acd7cc" stroke-width="2"/>
+  <text class="node-title" x="1122" y="244" text-anchor="middle" font-size="17">웹 서버 A</text>
+  <text class="node-sub" x="1122" y="270" text-anchor="middle">상태 확인 대상</text>
+  <rect x="1235" y="205" width="165" height="92" rx="14" fill="#ffffff" stroke="#acd7cc" stroke-width="2"/>
+  <text class="node-title" x="1317" y="244" text-anchor="middle" font-size="17">웹 서버 B</text>
+  <text class="node-sub" x="1317" y="270" text-anchor="middle">필요 시 서버 추가</text>
+
+  <line x1="930" y1="207" x2="1010" y2="207" stroke="#2563a6" stroke-width="3" marker-end="url(#blue-arrow)"/>
+  <text class="small" x="970" y="190" text-anchor="middle">분산</text>
+  <line x1="1010" y1="260" x2="930" y2="260" stroke="#138577" stroke-width="3" marker-end="url(#teal-arrow)"/>
+  <rect x="935" y="228" width="70" height="26" rx="8" fill="#f4f8fc"/>
+  <text class="label" x="970" y="247" text-anchor="middle" fill="#0d7468">서버 응답</text>
+
+  <rect x="580" y="440" width="850" height="290" rx="20" fill="#ffffff" stroke="#c7d4df" stroke-width="2"/>
+  <text class="node-title" x="1005" y="478" text-anchor="middle">데이터베이스 계층</text>
+
+  <rect x="670" y="545" width="270" height="118" rx="16" fill="#fff3e8" stroke="#edc49f" stroke-width="2"/>
+  <text class="node-title" x="805" y="587" text-anchor="middle">주 데이터베이스</text>
+  <text class="node-sub" x="805" y="617" text-anchor="middle">Primary · 쓰기 대상</text>
+
+  <rect x="1070" y="545" width="270" height="118" rx="16" fill="#e9f6f3" stroke="#9dcfc2" stroke-width="2"/>
+  <text class="node-title" x="1205" y="587" text-anchor="middle">읽기 복제본</text>
+  <text class="node-sub" x="1205" y="617" text-anchor="middle">Replica · 읽기 분산 대상</text>
+
+  <path d="M1115 340 C1070 420 890 430 835 545" fill="none" stroke="#c56a2b" stroke-width="3" marker-end="url(#orange-arrow)"/>
+  <rect x="910" y="405" width="104" height="30" rx="10" fill="#f4f8fc"/>
+  <text class="label" x="962" y="425" text-anchor="middle" fill="#a95720">쓰기</text>
+
+  <path d="M1320 340 C1370 425 1270 458 1220 545" fill="none" stroke="#138577" stroke-width="3" marker-end="url(#teal-arrow)"/>
+  <rect x="1281" y="408" width="104" height="30" rx="10" fill="#f4f8fc"/>
+  <text class="label" x="1333" y="428" text-anchor="middle" fill="#0d7468">읽기</text>
+
+  <line x1="940" y1="604" x2="1070" y2="604" stroke="#7356a8" stroke-width="3" marker-end="url(#purple-arrow)"/>
+  <rect x="944" y="568" width="122" height="28" rx="10" fill="#fff"/>
+  <text class="label" x="1005" y="588" text-anchor="middle" fill="#674a9c">변경 사항 복제</text>
+
+  <text class="foot" x="60" y="780">비동기 복제에서는 복제 지연 때문에 오래된 읽기나 장애 조치 시 최근 쓰기 유실이 생길 수 있습니다.</text>
+</svg>

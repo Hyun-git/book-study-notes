@@ -6,7 +6,7 @@
 
 | 책 | 진행 상태 | 계획 및 기록 |
 |---|---|---|
-| [가상 면접 사례로 배우는 대규모 시스템 설계 기초 1권](books/system-design-interview-vol-1/README.md) | 시작 전 | [일주일 계획](books/system-design-interview-vol-1/study-plans/2026-11-27-to-2026-12-03.md) |
+| [가상 면접 사례로 배우는 대규모 시스템 설계 기초 1권](books/system-design-interview-vol-1/README.md) | 진행 중 | [일주일 계획](books/system-design-interview-vol-1/study-plans/2026-11-30-to-2026-12-06.md) · [1장 기록](books/system-design-interview-vol-1/1.md) |
 
 ## 기록 방법
 

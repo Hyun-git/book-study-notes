@@ -7,3 +7,6 @@
 - Commit and push each requested plan or study record to `origin/main`. Stage only files related to that request; preserve unrelated working tree changes.
 - Write study notes in the user's own words. Do not invent reading progress, personal reactions, or study results.
 - Keep public notes focused on summaries, questions, and personal understanding rather than long copied passages from books.
+- When a study note's `To Codex` marker asks for an image, chart, flowchart, or other visual, create it from the nearby content, save it under that book's `assets/`, embed it in the note with descriptive alt text, and remove the marker after completing it.
+- Prefer editable SVG or Mermaid for flowcharts and text-heavy diagrams; use image generation for illustrative bitmap art. Do not invent numeric data for charts; when the note has no quantitative data, make a conceptual diagram instead.
+- Commit visual assets together with the study note that uses them.
