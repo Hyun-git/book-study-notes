@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">CDN 이미지 요청 흐름</title>
+  <desc id="desc">클라이언트가 CDN 엣지 서버에 이미지 URL을 요청합니다. 캐시가 유효하면 엣지에서 반환합니다. 캐시 미스는 원본에서 가져오고, 만료된 캐시는 원본에 재검증하며 304 응답이면 기존 캐시 사본을 재사용합니다.</desc>
+  <defs>
+    <marker id="request-arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M1,1 L11,6 L1,11 z" fill="#2563a6"/></marker>
+    <marker id="response-arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M1,1 L11,6 L1,11 z" fill="#138577"/></marker>
+    <marker id="origin-arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M1,1 L11,6 L1,11 z" fill="#c56a2b"/></marker>
+    <style>
+      .title { font: 700 30px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif; fill: #17324d; }
+      .subtitle { font: 400 17px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif; fill: #506579; }
+      .node-title { font: 700 20px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif; fill: #17324d; }
+      .node-sub { font: 400 15px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif; fill: #506579; }
+      .label { font: 600 14px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif; }
+      .foot { font: 400 15px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif; fill: #415b72; }
+    </style>
+  </defs>
+  <rect width="1200" height="520" rx="24" fill="#f4f8fc"/>
+  <text class="title" x="60" y="58">CDN 이미지 요청 흐름</text>
+  <text class="subtitle" x="60" y="90">캐시 적중은 엣지에서 응답하고, 미스나 만료는 원본 조회 또는 재검증으로 처리합니다.</text>
+
+  <rect x="60" y="190" width="220" height="150" rx="18" fill="#e8f1ff" stroke="#a9c8eb" stroke-width="2"/>
+  <text class="node-title" x="170" y="244" text-anchor="middle">클라이언트</text>
+  <text class="node-sub" x="170" y="276" text-anchor="middle">브라우저 / 앱</text>
+  <text class="node-sub" x="170" y="304" text-anchor="middle">이미지 URL 요청</text>
+
+  <rect x="435" y="170" width="330" height="190" rx="18" fill="#edf6ff" stroke="#b6d1eb" stroke-width="2"/>
+  <text class="node-title" x="600" y="214" text-anchor="middle">CDN 엣지 서버</text>
+  <text class="node-sub" x="600" y="254" text-anchor="middle">HIT · TTL 유효 → 캐시 이미지 반환</text>
+  <text class="node-sub" x="600" y="285" text-anchor="middle">MISS → 원본 조회 · 만료 → 재검증</text>
+  <text class="node-sub" x="600" y="316" text-anchor="middle">304 응답이면 기존 캐시 재사용</text>
+
+  <rect x="915" y="190" width="225" height="150" rx="18" fill="#fff3e8" stroke="#edc49f" stroke-width="2"/>
+  <text class="node-title" x="1027" y="244" text-anchor="middle">원본 서버</text>
+  <text class="node-sub" x="1027" y="276" text-anchor="middle">이미지의 원본 저장소</text>
+  <text class="node-sub" x="1027" y="304" text-anchor="middle">예: 오브젝트 저장소</text>
+
+  <line x1="280" y1="230" x2="435" y2="230" stroke="#2563a6" stroke-width="3" marker-end="url(#request-arrow)"/>
+  <text class="label" x="357" y="216" text-anchor="middle" fill="#2563a6">이미지 요청</text>
+  <line x1="435" y1="320" x2="280" y2="320" stroke="#138577" stroke-width="3" marker-end="url(#response-arrow)"/>
+  <text class="label" x="357" y="344" text-anchor="middle" fill="#0d7468">이미지 반환</text>
+
+  <line x1="765" y1="230" x2="915" y2="230" stroke="#c56a2b" stroke-width="3" marker-end="url(#origin-arrow)"/>
+  <text class="label" x="840" y="216" text-anchor="middle" fill="#a95720">MISS / 만료 조회</text>
+  <line x1="915" y1="320" x2="765" y2="320" stroke="#138577" stroke-width="3" marker-end="url(#response-arrow)"/>
+  <text class="label" x="840" y="344" text-anchor="middle" fill="#0d7468">원본 이미지 / 304</text>
+
+  <text class="foot" x="60" y="438">TTL은 콘텐츠 신선도와 원본 부하를 고려해 정합니다. 갱신에는 무효화 API 또는 버전이 포함된 파일 경로를 사용할 수 있습니다.</text>
+</svg>
