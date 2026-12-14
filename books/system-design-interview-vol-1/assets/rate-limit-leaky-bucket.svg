@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-labelledby="title desc">
+  <title id="title">누출 버킷 알고리즘</title>
+  <desc id="desc">요청을 유한한 FIFO 대기열에 넣고 일정한 속도로 처리한다. 대기열이 가득 차면 새 요청을 거절한다.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#667085"/></marker><style>text{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;fill:#101828}.h{font-size:22px;font-weight:700}.l{font-size:16px}.s{font-size:14px;fill:#475467}</style></defs>
+  <rect width="900" height="330" rx="22" fill="#f8fafc"/><text x="36" y="42" class="h">누출 버킷</text>
+  <rect x="62" y="136" width="142" height="58" rx="12" fill="#ffffff" stroke="#cbd5e1"/><text x="133" y="171" text-anchor="middle" class="l">요청 도착</text>
+  <path d="M204 165 H300" stroke="#667085" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="314" y="86" width="254" height="164" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="3"/>
+  <text x="441" y="116" text-anchor="middle" class="l" font-weight="700">FIFO 대기열</text>
+  <rect x="346" y="144" width="54" height="48" rx="8" fill="#fed7aa"/><rect x="414" y="144" width="54" height="48" rx="8" fill="#fed7aa"/><rect x="482" y="144" width="54" height="48" rx="8" fill="#fed7aa"/>
+  <text x="441" y="224" text-anchor="middle" class="s">최대 B개</text>
+  <path d="M568 165 H686" stroke="#667085" stroke-width="3" marker-end="url(#arrow)"/><text x="627" y="146" text-anchor="middle" class="s">고정 속도 r</text>
+  <rect x="697" y="136" width="150" height="58" rx="12" fill="#ecfdf3" stroke="#86efac"/><text x="772" y="171" text-anchor="middle" class="l">처리</text>
+  <path d="M440 251 V286 H636" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow)"/><text x="646" y="291" class="s">가득 차면 새 요청 거절</text>
+</svg>

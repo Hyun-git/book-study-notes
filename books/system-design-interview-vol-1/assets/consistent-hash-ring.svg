@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-labelledby="title desc">
+  <title id="title">가상 노드를 둔 안정 해시 링</title>
+  <desc id="desc">서버마다 여러 가상 노드를 링 위에 배치한다. 키는 링에서 시계 방향으로 처음 만나는 가상 노드가 속한 서버로 연결되고, 노드 변경은 인접 구간의 키를 주로 이동시킨다.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#dc2626"/></marker><style>text{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;fill:#101828}.h{font-size:22px;font-weight:700}.l{font-size:16px}.s{font-size:14px;fill:#475467}.node{stroke:#fff;stroke-width:3}</style></defs>
+  <rect width="900" height="500" rx="22" fill="#f8fafc"/><text x="36" y="42" class="h">안정 해시 링과 가상 노드</text>
+  <circle cx="270" cy="266" r="148" fill="#ffffff" stroke="#cbd5e1" stroke-width="4"/>
+  <circle cx="270" cy="266" r="126" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="4 7"/>
+  <circle cx="131" cy="215" r="10" fill="#14b8a6" class="node"/><circle cx="257" cy="413" r="10" fill="#14b8a6" class="node"/><circle cx="123" cy="279" r="10" fill="#14b8a6" class="node"/>
+  <circle cx="296" cy="120" r="10" fill="#3b82f6" class="node"/><circle cx="175" cy="379" r="10" fill="#3b82f6" class="node"/><circle cx="165" cy="161" r="10" fill="#3b82f6" class="node"/>
+  <circle cx="404" cy="329" r="10" fill="#8b5cf6" class="node"/><circle cx="135" cy="329" r="10" fill="#8b5cf6" class="node"/><circle cx="270" cy="118" r="10" fill="#8b5cf6" class="node"/>
+  <circle cx="391" cy="181" r="12" fill="#ef4444" stroke="#fff" stroke-width="3"/><text x="402" y="170" class="s" fill="#b91c1c">키 K</text>
+  <path d="M391 181 A148 148 0 0 1 404 329" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="270" y="259" text-anchor="middle" class="l" font-weight="700">해시 공간</text><text x="270" y="285" text-anchor="middle" class="s">시계 방향 탐색</text>
+  <rect x="530" y="105" width="320" height="260" rx="16" fill="#ffffff" stroke="#d0d5dd"/>
+  <text x="558" y="143" class="l" font-weight="700">가상 노드가 가리키는 서버</text>
+  <circle cx="570" cy="187" r="9" fill="#14b8a6"/><text x="592" y="193" class="s">서버 A의 여러 위치</text>
+  <circle cx="570" cy="226" r="9" fill="#3b82f6"/><text x="592" y="232" class="s">서버 B의 여러 위치</text>
+  <circle cx="570" cy="265" r="9" fill="#8b5cf6"/><text x="592" y="271" class="s">서버 C의 여러 위치</text>
+  <circle cx="570" cy="304" r="9" fill="#ef4444"/><text x="592" y="310" class="s">키는 다음 가상 노드로 이동</text>
+  <text x="36" y="455" class="s">노드 추가·삭제 시 영향은 주로 링의 인접 구간에 한정되지만, 데이터 이동은 여전히 필요하다.</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-labelledby="title desc">
+  <title id="title">고정 윈도 카운터</title>
+  <desc id="desc">각 고정 시간 구간에서 N개 요청을 허용할 때, 구간 경계 직전과 직후에 요청이 몰리면 짧은 시간 동안 약 2N개가 처리될 수 있다.</desc>
+  <defs><style>text{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;fill:#101828}.h{font-size:22px;font-weight:700}.l{font-size:16px}.s{font-size:14px;fill:#475467}.dot{fill:#3b82f6}</style></defs>
+  <rect width="900" height="330" rx="22" fill="#f8fafc"/><text x="36" y="42" class="h">고정 윈도 카운터</text>
+  <rect x="91" y="92" width="342" height="133" rx="10" fill="#eff6ff" stroke="#93c5fd"/><rect x="433" y="92" width="342" height="133" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="262" y="121" text-anchor="middle" class="l" font-weight="700">윈도 1: 최대 N개</text><text x="604" y="121" text-anchor="middle" class="l" font-weight="700">윈도 2: 최대 N개</text>
+  <circle cx="145" cy="174" r="8" class="dot"/><circle cx="205" cy="174" r="8" class="dot"/><circle cx="265" cy="174" r="8" class="dot"/><circle cx="325" cy="174" r="8" class="dot"/><circle cx="395" cy="174" r="8" class="dot"/>
+  <circle cx="473" cy="174" r="8" fill="#8b5cf6"/><circle cx="535" cy="174" r="8" fill="#8b5cf6"/><circle cx="597" cy="174" r="8" fill="#8b5cf6"/><circle cx="659" cy="174" r="8" fill="#8b5cf6"/><circle cx="721" cy="174" r="8" fill="#8b5cf6"/>
+  <path d="M433 82 V238" stroke="#dc2626" stroke-width="3" stroke-dasharray="6 5"/><text x="433" y="263" text-anchor="middle" class="s">윈도 경계</text>
+  <text x="450" y="302" text-anchor="middle" class="s">경계 양쪽에 각각 N개가 몰리면 짧은 구간에 약 2N개까지 처리될 수 있음</text>
+</svg>

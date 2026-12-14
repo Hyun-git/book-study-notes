@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-labelledby="title desc">
+  <title id="title">이동 윈도 로그</title>
+  <desc id="desc">현재 시각 t에서 t-W보다 오래된 시각을 지운 뒤, 최근 구간의 타임스탬프 개수를 확인하고 허용 요청의 시각을 추가한다.</desc>
+  <defs><style>text{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;fill:#101828}.h{font-size:22px;font-weight:700}.l{font-size:16px}.s{font-size:14px;fill:#475467}</style></defs>
+  <rect width="900" height="330" rx="22" fill="#f8fafc"/><text x="36" y="42" class="h">이동 윈도 로그</text>
+  <text x="104" y="92" class="s">만료되어 제거</text><text x="450" y="92" text-anchor="middle" class="s">최근 구간 W</text>
+  <path d="M96 171 H806" stroke="#667085" stroke-width="3"/>
+  <rect x="328" y="113" width="478" height="116" rx="14" fill="#eff6ff" stroke="#93c5fd"/>
+  <path d="M328 105 V239" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <circle cx="163" cy="171" r="8" fill="#cbd5e1"/><circle cx="235" cy="171" r="8" fill="#cbd5e1"/>
+  <circle cx="395" cy="171" r="8" fill="#3b82f6"/><circle cx="485" cy="171" r="8" fill="#3b82f6"/><circle cx="620" cy="171" r="8" fill="#3b82f6"/><circle cx="728" cy="171" r="8" fill="#3b82f6"/>
+  <path d="M806 106 V239" stroke="#16a34a" stroke-width="3"/><text x="806" y="263" text-anchor="middle" class="s">현재 t</text>
+  <text x="328" y="263" text-anchor="middle" class="s">t - W</text>
+  <text x="450" y="302" text-anchor="middle" class="s">정리 → 개수 확인 → 허용이면 현재 요청 시각 추가</text>
+</svg>

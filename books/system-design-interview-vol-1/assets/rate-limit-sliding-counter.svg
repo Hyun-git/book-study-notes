@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-labelledby="title desc">
+  <title id="title">이동 윈도 카운터</title>
+  <desc id="desc">현재 윈도 카운트에 이전 윈도 카운트를 남은 시간 비율만큼 가중해 최근 요청량을 추정한다.</desc>
+  <defs><style>text{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;fill:#101828}.h{font-size:22px;font-weight:700}.l{font-size:16px}.s{font-size:14px;fill:#475467}.dot{fill:#6366f1}</style></defs>
+  <rect width="900" height="330" rx="22" fill="#f8fafc"/><text x="36" y="42" class="h">이동 윈도 카운터</text>
+  <rect x="106" y="91" width="328" height="126" rx="12" fill="#f3f4f6" stroke="#d0d5dd"/><rect x="434" y="91" width="328" height="126" rx="12" fill="#eef2ff" stroke="#a5b4fc"/>
+  <text x="270" y="121" text-anchor="middle" class="l" font-weight="700">이전 윈도</text><text x="598" y="121" text-anchor="middle" class="l" font-weight="700">현재 윈도</text>
+  <circle cx="168" cy="169" r="7" class="dot"/><circle cx="220" cy="169" r="7" class="dot"/><circle cx="272" cy="169" r="7" class="dot"/><circle cx="324" cy="169" r="7" class="dot"/>
+  <circle cx="490" cy="169" r="7" fill="#16a34a"/><circle cx="548" cy="169" r="7" fill="#16a34a"/><circle cx="606" cy="169" r="7" fill="#16a34a"/>
+  <path d="M434 82 V229" stroke="#667085" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="450" y="258" text-anchor="middle" class="l">현재 수 + 이전 수 × (1 - α)</text>
+  <text x="450" y="289" text-anchor="middle" class="s">α는 현재 윈도가 지난 비율 · 이전 요청이 고르게 분포한다고 가정</text>
+</svg>
