@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 900" role="img" aria-labelledby="title desc">
+  <title id="title">웹 크롤러 개략 구조</title>
+  <desc id="desc">시작 URL을 프런티어에 넣고 호스트별로 요청을 스케줄링해 페이지를 다운로드하고 저장하며, 추출한 새 링크를 다시 프런티어로 보내는 구조</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#46627f"/>
+    </marker>
+    <style>
+      text{font-family:system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;fill:#17324d}
+      .box{fill:#f4f8fc;stroke:#6a88a5;stroke-width:2;rx:16}
+      .accent{fill:#e7f4ee;stroke:#43856c}
+      .warm{fill:#fff7e5;stroke:#c48b31}
+      .line{fill:none;stroke:#46627f;stroke-width:3;marker-end:url(#arrow)}
+      .loop{fill:none;stroke:#59806d;stroke-width:3;marker-end:url(#arrow)}
+      .label{font-size:23px;font-weight:650}
+      .small{font-size:18px}
+    </style>
+  </defs>
+  <rect width="1760" height="900" fill="#ffffff"/>
+  <text x="55" y="58" font-size="30" font-weight="700">크롤링 데이터 흐름</text>
+
+  <rect class="box" x="45" y="190" width="190" height="110"/>
+  <text class="label" x="140" y="230" text-anchor="middle">시작 URL</text>
+  <text class="small" x="140" y="263" text-anchor="middle">초기 주소 집합</text>
+
+  <rect class="box" x="285" y="190" width="250" height="110"/>
+  <text class="label" x="410" y="230" text-anchor="middle">크롤링 프런티어</text>
+  <text class="small" x="410" y="263" text-anchor="middle">우선순위 큐와 대기 URL</text>
+
+  <rect class="box warm" x="585" y="190" width="245" height="110"/>
+  <text class="label" x="707" y="230" text-anchor="middle">호스트 스케줄러</text>
+  <text class="small" x="707" y="263" text-anchor="middle">호스트별 큐와 요청 간격</text>
+
+  <rect class="box" x="880" y="190" width="220" height="110"/>
+  <text class="label" x="990" y="230" text-anchor="middle">HTML 다운로더</text>
+  <text class="small" x="990" y="263" text-anchor="middle">robots 규칙과 DNS 확인</text>
+
+  <rect class="box" x="1150" y="190" width="245" height="110"/>
+  <text class="label" x="1272" y="230" text-anchor="middle">파싱 · 검증</text>
+  <text class="small" x="1272" y="263" text-anchor="middle">콘텐츠 형식과 응답 점검</text>
+
+  <rect class="box accent" x="1445" y="190" width="260" height="110"/>
+  <text class="label" x="1575" y="230" text-anchor="middle">중복 확인 · 저장</text>
+  <text class="small" x="1575" y="263" text-anchor="middle">콘텐츠 저장소</text>
+
+  <path d="M235 245 H280 M535 245 H580 M830 245 H875 M1100 245 H1145 M1395 245 H1440" class="line"/>
+
+  <rect class="box" x="490" y="540" width="260" height="110"/>
+  <text class="label" x="620" y="580" text-anchor="middle">링크 추출</text>
+  <text class="small" x="620" y="613" text-anchor="middle">상대 경로를 절대 URL로 변환</text>
+
+  <rect class="box" x="830" y="540" width="240" height="110"/>
+  <text class="label" x="950" y="580" text-anchor="middle">URL 필터</text>
+  <text class="small" x="950" y="613" text-anchor="middle">형식 · 범위 · 오류 규칙</text>
+
+  <rect class="box warm" x="1150" y="540" width="300" height="110"/>
+  <text class="label" x="1300" y="580" text-anchor="middle">방문 URL 확인</text>
+  <text class="small" x="1300" y="613" text-anchor="middle">빠른 필터와 정확한 저장소</text>
+
+  <path d="M1272 300 C1272 405 820 420 640 535" class="line"/>
+  <path d="M750 595 H825 M1070 595 H1145" class="line"/>
+  <path d="M1300 650 V760 H410 V305" class="loop"/>
+  <text x="855" y="735" text-anchor="middle" font-size="18" font-weight="600" fill="#426b58">새 URL만 다시 프런티어에 등록</text>
+</svg>

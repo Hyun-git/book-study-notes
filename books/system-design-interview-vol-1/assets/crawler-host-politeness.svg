@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 700" role="img" aria-labelledby="title desc">
+  <title id="title">호스트별 크롤링 요청 간격 제어</title>
+  <desc id="desc">우선순위가 있는 프런티어에서 URL을 호스트별 FIFO 대기열로 보내고, 각 호스트의 요청 간격을 조절하면서 여러 호스트를 병렬 처리하는 예시</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#46627f"/>
+    </marker>
+    <style>
+      text{font-family:system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;fill:#17324d}
+      .box{fill:#f4f8fc;stroke:#6a88a5;stroke-width:2;rx:16}
+      .warm{fill:#fff7e5;stroke:#c48b31}
+      .accent{fill:#e7f4ee;stroke:#43856c}
+      .line{fill:none;stroke:#46627f;stroke-width:3;marker-end:url(#arrow)}
+      .label{font-size:22px;font-weight:650}
+      .small{font-size:18px}
+    </style>
+  </defs>
+  <rect width="1500" height="700" fill="#ffffff"/>
+  <text x="55" y="58" font-size="30" font-weight="700">호스트별 대기열로 요청 예절 조절</text>
+
+  <rect class="box" x="55" y="270" width="245" height="120"/>
+  <text class="label" x="177" y="312" text-anchor="middle">프런티어</text>
+  <text class="small" x="177" y="345" text-anchor="middle">우선순위에 따라 URL 선택</text>
+
+  <rect class="box warm" x="365" y="270" width="230" height="120"/>
+  <text class="label" x="480" y="312" text-anchor="middle">호스트 분류</text>
+  <text class="small" x="480" y="345" text-anchor="middle">각 URL의 대상 호스트</text>
+  <path d="M300 330 H360" class="line"/>
+
+  <rect class="box" x="700" y="135" width="270" height="115"/>
+  <text class="label" x="835" y="177" text-anchor="middle">호스트 A FIFO</text>
+  <text class="small" x="835" y="211" text-anchor="middle">같은 호스트의 URL 순서 유지</text>
+
+  <rect class="box" x="700" y="410" width="270" height="115"/>
+  <text class="label" x="835" y="452" text-anchor="middle">호스트 B FIFO</text>
+  <text class="small" x="835" y="486" text-anchor="middle">다른 호스트는 별도 대기열</text>
+
+  <path d="M595 300 C640 275 650 220 695 195" class="line"/>
+  <path d="M595 360 C640 385 650 445 695 470" class="line"/>
+
+  <rect class="box warm" x="1060" y="135" width="220" height="115"/>
+  <text class="label" x="1170" y="177" text-anchor="middle">요청 간격 제어</text>
+  <text class="small" x="1170" y="211" text-anchor="middle">대기 · 오류 시 속도 완화</text>
+
+  <rect class="box warm" x="1060" y="410" width="220" height="115"/>
+  <text class="label" x="1170" y="452" text-anchor="middle">요청 간격 제어</text>
+  <text class="small" x="1170" y="486" text-anchor="middle">호스트별 정책 적용</text>
+
+  <path d="M970 192 H1055 M970 467 H1055" class="line"/>
+
+  <rect class="box accent" x="1330" y="270" width="140" height="120"/>
+  <text class="label" x="1400" y="312" text-anchor="middle">다운로더</text>
+  <text class="small" x="1400" y="345" text-anchor="middle">여러 호스트 병렬</text>
+
+  <path d="M1280 192 C1310 220 1310 280 1325 300" class="line"/>
+  <path d="M1280 467 C1310 440 1310 380 1325 360" class="line"/>
+
+  <text x="750" y="610" text-anchor="middle" font-size="19" fill="#355a7c">예시 정책: 같은 호스트에는 동시에 하나의 요청만 보내고, 호스트가 다르면 병렬 처리 가능</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 660" role="img" aria-labelledby="title desc">
+  <title id="title">URL 단축기 리디렉션 흐름</title>
+  <desc id="desc">짧은 코드 요청을 캐시에서 찾고, 캐시 미스면 데이터베이스에서 가져와 캐시에 넣은 뒤 원래 URL로 리디렉션하는 과정</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#46627f"/>
+    </marker>
+    <style>
+      text{font-family:system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;fill:#17324d}
+      .box{fill:#f4f8fc;stroke:#6a88a5;stroke-width:2;rx:16}
+      .accent{fill:#e7f4ee;stroke:#43856c}
+      .line{fill:none;stroke:#46627f;stroke-width:3;marker-end:url(#arrow)}
+      .label{font-size:23px;font-weight:650}
+      .small{font-size:18px}
+      .branch{font-size:18px;font-weight:600;fill:#355a7c}
+    </style>
+  </defs>
+  <rect width="1600" height="660" fill="#ffffff"/>
+  <text x="55" y="58" font-size="30" font-weight="700">짧은 코드 → 원래 URL 리디렉션</text>
+
+  <rect class="box" x="45" y="245" width="205" height="100"/>
+  <text class="label" x="147" y="283" text-anchor="middle">브라우저</text>
+  <text class="small" x="147" y="314" text-anchor="middle">짧은 URL 요청</text>
+
+  <rect class="box" x="305" y="245" width="210" height="100"/>
+  <text class="label" x="410" y="283" text-anchor="middle">로드 밸런서</text>
+  <text class="small" x="410" y="314" text-anchor="middle">웹 서버로 전달</text>
+
+  <rect class="box" x="570" y="245" width="220" height="100"/>
+  <text class="label" x="680" y="283" text-anchor="middle">캐시 조회</text>
+  <text class="small" x="680" y="314" text-anchor="middle">코드 → 원래 URL</text>
+
+  <polygon points="895,220 980,295 895,370 810,295" fill="#fff7e5" stroke="#c48b31" stroke-width="2"/>
+  <text class="small" x="895" y="288" text-anchor="middle">캐시</text>
+  <text class="small" x="895" y="312" text-anchor="middle">적중?</text>
+
+  <path d="M250 295 H300 M515 295 H565 M790 295 H810" class="line"/>
+
+  <rect class="box accent" x="1110" y="120" width="260" height="100"/>
+  <text class="label" x="1240" y="160" text-anchor="middle">원래 URL 사용</text>
+  <text class="small" x="1240" y="192" text-anchor="middle">캐시 결과</text>
+  <path d="M955 250 C1010 215 1040 180 1105 170" class="line"/>
+  <text class="branch" x="1035" y="204">예</text>
+
+  <rect class="box" x="825" y="470" width="220" height="100"/>
+  <text class="label" x="935" y="508" text-anchor="middle">데이터베이스</text>
+  <text class="small" x="935" y="539" text-anchor="middle">코드로 매핑 조회</text>
+  <path d="M895 370 V465" class="line"/>
+  <text class="branch" x="910" y="425">아니오</text>
+
+  <rect class="box" x="1090" y="470" width="205" height="100"/>
+  <text class="label" x="1192" y="508" text-anchor="middle">캐시에 저장</text>
+  <text class="small" x="1192" y="539" text-anchor="middle">만료 정책 적용</text>
+  <path d="M1045 520 H1085" class="line"/>
+
+  <rect class="box accent" x="1350" y="300" width="220" height="120"/>
+  <text class="label" x="1460" y="340" text-anchor="middle">301 또는 302</text>
+  <text class="small" x="1460" y="372" text-anchor="middle">Location: 원래 URL</text>
+  <text class="small" x="1460" y="398" text-anchor="middle">브라우저로 응답</text>
+  <path d="M1370 170 C1480 175 1510 215 1495 295" class="line"/>
+  <path d="M1295 520 C1430 505 1515 475 1490 425" class="line"/>
+</svg>

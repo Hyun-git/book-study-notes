@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 730" role="img" aria-labelledby="title desc">
+  <title id="title">URL 단축 코드 생성 흐름</title>
+  <desc id="desc">긴 URL을 받아 기존 매핑을 확인하고, 없으면 코드를 생성해 충돌 여부를 확인한 뒤 저장하는 과정</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#46627f"/>
+    </marker>
+    <style>
+      text{font-family:system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;fill:#17324d}
+      .box{fill:#f4f8fc;stroke:#6a88a5;stroke-width:2;rx:16}
+      .accent{fill:#e7f4ee;stroke:#43856c}
+      .line{fill:none;stroke:#46627f;stroke-width:3;marker-end:url(#arrow)}
+      .label{font-size:24px;font-weight:650}
+      .small{font-size:19px}
+      .branch{font-size:18px;font-weight:600;fill:#355a7c}
+    </style>
+  </defs>
+  <rect width="1600" height="730" fill="#ffffff"/>
+  <text x="55" y="58" font-size="30" font-weight="700">긴 URL → 단축 코드 저장</text>
+
+  <rect class="box" x="45" y="245" width="205" height="105"/>
+  <text class="label" x="147" y="285" text-anchor="middle">긴 URL</text>
+  <text class="small" x="147" y="318" text-anchor="middle">생성 요청</text>
+
+  <rect class="box" x="305" y="245" width="210" height="105"/>
+  <text class="label" x="410" y="285" text-anchor="middle">단축 API</text>
+  <text class="small" x="410" y="318" text-anchor="middle">입력 검증</text>
+
+  <rect class="box" x="570" y="245" width="240" height="105"/>
+  <text class="label" x="690" y="285" text-anchor="middle">기존 매핑 조회</text>
+  <text class="small" x="690" y="318" text-anchor="middle">URL 키로 검색</text>
+
+  <path d="M250 297 H300 M515 297 H565 M810 297 H842" class="line"/>
+
+  <polygon points="920,220 1005,297 920,374 835,297" fill="#fff7e5" stroke="#c48b31" stroke-width="2"/>
+  <text class="small" x="920" y="290" text-anchor="middle">매핑</text>
+  <text class="small" x="920" y="316" text-anchor="middle">존재?</text>
+
+  <rect class="box accent" x="1130" y="115" width="250" height="100"/>
+  <text class="label" x="1255" y="155" text-anchor="middle">기존 코드 반환</text>
+  <text class="small" x="1255" y="187" text-anchor="middle">정책상 재사용할 때</text>
+  <path d="M975 257 C1030 220 1060 185 1125 170" class="line"/>
+  <text class="branch" x="1030" y="208">예</text>
+
+  <rect class="box" x="815" y="490" width="225" height="105"/>
+  <text class="label" x="927" y="530" text-anchor="middle">코드 생성</text>
+  <text class="small" x="927" y="562" text-anchor="middle">고유 ID의 Base62 또는 해시</text>
+  <path d="M920 374 V485" class="line"/>
+  <text class="branch" x="936" y="433">아니오</text>
+
+  <rect class="box" x="1090" y="490" width="215" height="105"/>
+  <text class="label" x="1197" y="530" text-anchor="middle">충돌 확인</text>
+  <text class="small" x="1197" y="555" text-anchor="middle">코드가 이미 쓰였는가?</text>
+
+  <path d="M1040 542 H1085" class="line"/>
+
+  <rect class="box accent" x="1350" y="490" width="210" height="105"/>
+  <text class="label" x="1455" y="530" text-anchor="middle">매핑 저장</text>
+  <text class="small" x="1455" y="562" text-anchor="middle">충돌 없는 코드 반환</text>
+  <path d="M1305 542 H1345" class="line"/>
+  <path d="M1197 595 V640 H927 V600" class="line"/>
+  <text class="branch" x="1060" y="690" text-anchor="middle">충돌이면 코드 생성으로 돌아가 다시 확인</text>
+</svg>
