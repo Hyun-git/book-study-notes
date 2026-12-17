@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 760" role="img" aria-labelledby="title desc">
+  <title id="title">확장 가능한 알림 시스템</title>
+  <desc id="desc">여러 API 서버가 사용자·기기 저장소를 조회하고, 발송 작업을 메시지 큐에 넣으면 작업자들이 채널별 제공자에 전달하는 구조</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#46627f"/></marker>
+    <style>
+      text{font-family:system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;fill:#17324d}
+      .box{fill:#f4f8fc;stroke:#6a88a5;stroke-width:2;rx:16}
+      .warm{fill:#fff7e5;stroke:#c48b31}
+      .accent{fill:#e7f4ee;stroke:#43856c}
+      .line{fill:none;stroke:#46627f;stroke-width:3;marker-end:url(#arrow)}
+      .label{font-size:23px;font-weight:650}
+      .small{font-size:18px}
+    </style>
+  </defs>
+  <rect width="1700" height="760" fill="#ffffff"/>
+  <text x="55" y="58" font-size="30" font-weight="700">API 처리와 발송 작업을 분리</text>
+
+  <rect class="box" x="45" y="215" width="210" height="130"/>
+  <text class="label" x="150" y="260" text-anchor="middle">요청 서비스</text>
+  <text class="small" x="150" y="295" text-anchor="middle">알림 이벤트</text>
+
+  <rect class="box" x="310" y="190" width="255" height="180"/>
+  <text class="label" x="437" y="235" text-anchor="middle">알림 API 서버</text>
+  <text class="small" x="437" y="272" text-anchor="middle">수평 확장된 인스턴스</text>
+  <text class="small" x="437" y="305" text-anchor="middle">검증 · payload 생성</text>
+
+  <rect class="box" x="650" y="190" width="240" height="180"/>
+  <text class="label" x="770" y="235" text-anchor="middle">메시지 큐</text>
+  <text class="small" x="770" y="272" text-anchor="middle">발송 작업을 버퍼링</text>
+  <text class="small" x="770" y="305" text-anchor="middle">API와 작업자 분리</text>
+
+  <rect class="box warm" x="975" y="190" width="240" height="180"/>
+  <text class="label" x="1095" y="235" text-anchor="middle">작업자 풀</text>
+  <text class="small" x="1095" y="272" text-anchor="middle">채널별 병렬 처리</text>
+  <text class="small" x="1095" y="305" text-anchor="middle">발송 상태 기록</text>
+
+  <rect class="box accent" x="1300" y="155" width="340" height="140"/>
+  <text class="label" x="1470" y="198" text-anchor="middle">푸시 제공자</text>
+  <text class="small" x="1470" y="235" text-anchor="middle">APNs · FCM</text>
+
+  <rect class="box accent" x="1300" y="345" width="340" height="140"/>
+  <text class="label" x="1470" y="388" text-anchor="middle">문자 · 이메일 제공자</text>
+  <text class="small" x="1470" y="425" text-anchor="middle">채널별 API 연동</text>
+
+  <path d="M255 280 H305 M565 280 H645 M890 280 H970" class="line"/>
+  <path d="M1215 250 C1255 250 1260 225 1295 225" class="line"/>
+  <path d="M1215 310 C1255 310 1260 415 1295 415" class="line"/>
+
+  <rect class="box" x="335" y="485" width="205" height="120"/>
+  <text class="label" x="437" y="528" text-anchor="middle">사용자 · 기기 DB</text>
+  <text class="small" x="437" y="562" text-anchor="middle">토큰 · 수신 설정</text>
+  <rect class="box" x="620" y="485" width="205" height="120"/>
+  <text class="label" x="722" y="528" text-anchor="middle">캐시</text>
+  <text class="small" x="722" y="562" text-anchor="middle">자주 읽는 정보</text>
+  <path d="M400 370 C400 430 420 445 430 480" class="line"/>
+  <path d="M505 370 C585 420 670 425 710 480" class="line"/>
+
+  <text x="1125" y="630" text-anchor="middle" font-size="19" fill="#355a7c">API 서버와 작업자 풀을 독립적으로 늘릴 수 있다</text>
+</svg>

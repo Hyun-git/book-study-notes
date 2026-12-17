@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 760" role="img" aria-labelledby="title desc">
+  <title id="title">뉴스 피드 읽기 흐름</title>
+  <desc id="desc">사용자 요청에서 피드 캐시의 게시물 ID를 읽고, 콘텐츠와 반응 정보를 채운 뒤 공개 범위와 순서를 적용해 페이지를 반환하는 과정</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#46627f"/></marker>
+    <style>
+      text{font-family:system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;fill:#17324d}
+      .box{fill:#f4f8fc;stroke:#6a88a5;stroke-width:2;rx:16}
+      .warm{fill:#fff7e5;stroke:#c48b31}
+      .accent{fill:#e7f4ee;stroke:#43856c}
+      .line{fill:none;stroke:#46627f;stroke-width:3;marker-end:url(#arrow)}
+      .label{font-size:21px;font-weight:650}
+      .small{font-size:17px}
+    </style>
+  </defs>
+  <rect width="1700" height="760" fill="#ffffff"/>
+  <text x="55" y="58" font-size="30" font-weight="700">피드 ID 목록을 읽고 화면에 필요한 데이터를 채우기</text>
+
+  <rect class="box" x="45" y="250" width="190" height="125"/>
+  <text class="label" x="140" y="294" text-anchor="middle">사용자</text>
+  <text class="small" x="140" y="330" text-anchor="middle">피드 · 다음 페이지</text>
+
+  <rect class="box" x="285" y="250" width="220" height="125"/>
+  <text class="label" x="395" y="294" text-anchor="middle">API 서버</text>
+  <text class="small" x="395" y="330" text-anchor="middle">인증 · 요청 전달</text>
+
+  <rect class="box warm" x="555" y="250" width="245" height="125"/>
+  <text class="label" x="677" y="294" text-anchor="middle">피드 서비스</text>
+  <text class="small" x="677" y="330" text-anchor="middle">수신자 ID로 조회</text>
+
+  <rect class="box accent" x="850" y="150" width="260" height="125"/>
+  <text class="label" x="980" y="194" text-anchor="middle">피드 캐시</text>
+  <text class="small" x="980" y="230" text-anchor="middle">정렬된 postID 목록</text>
+
+  <rect class="box" x="850" y="420" width="260" height="125"/>
+  <text class="label" x="980" y="464" text-anchor="middle">콘텐츠 저장소</text>
+  <text class="small" x="980" y="500" text-anchor="middle">본문 · 작성자 · 미디어 참조</text>
+
+  <rect class="box" x="1170" y="420" width="245" height="125"/>
+  <text class="label" x="1292" y="464" text-anchor="middle">반응 · 관계 정보</text>
+  <text class="small" x="1292" y="500" text-anchor="middle">좋아요 · 차단 · 공개 범위</text>
+
+  <rect class="box warm" x="1170" y="150" width="245" height="125"/>
+  <text class="label" x="1292" y="194" text-anchor="middle">게시물 조립</text>
+  <text class="small" x="1292" y="230" text-anchor="middle">필터 · 순서 · 커서</text>
+
+  <rect class="box accent" x="1470" y="250" width="190" height="125"/>
+  <text class="label" x="1565" y="294" text-anchor="middle">피드 응답</text>
+  <text class="small" x="1565" y="330" text-anchor="middle">페이지 항목</text>
+
+  <path d="M235 312 H280 M505 312 H550 M800 290 C820 265 825 220 845 212" class="line"/>
+  <path d="M980 275 V415 M1110 212 H1165 M1110 480 H1165" class="line"/>
+  <path d="M1415 212 C1450 220 1450 275 1465 295" class="line"/>
+  <path d="M1415 480 C1450 455 1450 385 1470 350" class="line"/>
+
+  <text x="845" y="645" text-anchor="middle" font-size="19" fill="#355a7c">피드 캐시는 목록을, 콘텐츠 캐시는 게시물 내용을 보관해 여러 사용자 사이에서 재사용할 수 있다</text>
+</svg>
