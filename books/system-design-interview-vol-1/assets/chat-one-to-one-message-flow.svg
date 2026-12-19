@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="560" viewBox="0 0 1250 560" role="img" aria-labelledby="title desc">
+  <title id="title">일대일 채팅 메시지 전달 흐름</title>
+  <desc id="desc">발신자의 채팅 서버가 메시지를 저장한 뒤 수신자 상태에 따라 온라인 채팅 서버로 전달하거나 오프라인 푸시를 보낸다. 수신자가 재접속하면 저장된 메시지를 동기화한다.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#526581"/></marker>
+    <style>
+      .box{fill:#f7f9fc;stroke:#526581;stroke-width:2;rx:14}.client{fill:#e8f2ff;stroke:#3973b9}.state{fill:#fff5dc;stroke:#b58320}.label{font:600 19px sans-serif;fill:#1f2937;text-anchor:middle}.small{font:15px sans-serif;fill:#475569;text-anchor:middle}.line{fill:none;stroke:#526581;stroke-width:3;marker-end:url(#arrow)}.dash{fill:none;stroke:#526581;stroke-width:3;stroke-dasharray:8 7;marker-end:url(#arrow)}.title{font:700 29px sans-serif;fill:#182230}
+    </style>
+  </defs>
+  <rect width="1250" height="560" fill="#fff"/><text class="title" x="45" y="48">일대일 메시지 처리</text>
+  <rect class="box client" x="35" y="195" width="145" height="85"/><text class="label" x="107" y="230">발신자 A</text><text class="small" x="107" y="257">메시지 작성</text>
+  <rect class="box" x="220" y="195" width="175" height="85"/><text class="label" x="307" y="230">채팅 서버 A</text><text class="small" x="307" y="257">검증 · ID 부여</text>
+  <rect class="box" x="440" y="195" width="185" height="85"/><text class="label" x="532" y="230">메시지 저장소</text><text class="small" x="532" y="257">대화 이력 보관</text>
+  <rect class="box state" x="670" y="195" width="170" height="85"/><text class="label" x="755" y="230">접속 상태 조회</text><text class="small" x="755" y="257">수신자 위치 확인</text>
+  <rect class="box" x="915" y="65" width="165" height="80"/><text class="label" x="997" y="99">채팅 서버 B</text><text class="small" x="997" y="126">온라인 경로</text>
+  <rect class="box client" x="1100" y="65" width="140" height="80"/><text class="label" x="1170" y="99">수신자 B</text><text class="small" x="1170" y="126">온라인</text>
+  <rect class="box" x="915" y="205" width="165" height="80"/><text class="label" x="997" y="239">푸시 알림</text><text class="small" x="997" y="266">오프라인 경로</text>
+  <rect class="box client" x="1100" y="205" width="140" height="80"/><text class="label" x="1170" y="239">수신자 B</text><text class="small" x="1170" y="266">오프라인</text>
+  <rect class="box" x="915" y="385" width="165" height="85"/><text class="label" x="997" y="420">재접속 동기화</text><text class="small" x="997" y="447">커서 이후 이력 조회</text>
+  <rect class="box client" x="1100" y="385" width="140" height="85"/><text class="label" x="1170" y="420">수신자 B</text><text class="small" x="1170" y="447">재접속</text>
+  <path class="line" d="M180 237 L220 237"/><path class="line" d="M395 237 L440 237"/><path class="line" d="M625 237 L670 237"/>
+  <path class="line" d="M840 212 C875 185 875 105 915 105"/><text class="small" x="878" y="160">온라인</text>
+  <path class="line" d="M1080 105 L1100 105"/><text class="small" x="1090" y="172">WebSocket</text>
+  <path class="line" d="M840 252 L915 245"/><text class="small" x="878" y="230">오프라인</text>
+  <path class="line" d="M1080 245 L1100 245"/>
+  <path class="dash" d="M532 280 C575 430 770 430 915 427"/><text class="small" x="713" y="360">저장된 메시지에서 누락분 조회</text>
+  <path class="dash" d="M1080 427 L1100 427"/>
+</svg>

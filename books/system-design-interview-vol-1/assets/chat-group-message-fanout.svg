@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">소규모 그룹 채팅 메시지 팬아웃</title>
+  <desc id="desc">발신자의 채팅 서버가 메시지를 채널 이력에 저장하고, 그룹 구성원별 동기화 대기열에 전달한다. 수신자는 자신의 대기열을 기준으로 새 메시지를 확인하고, 온라인 상태라면 연결된 채팅 서버가 실시간으로 전달한다.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#526581"/></marker>
+    <style>
+      .box{fill:#f7f9fc;stroke:#526581;stroke-width:2;rx:14}.client{fill:#e8f2ff;stroke:#3973b9}.queue{fill:#fff5dc;stroke:#b58320}.label{font:600 20px sans-serif;fill:#1f2937;text-anchor:middle}.small{font:16px sans-serif;fill:#475569;text-anchor:middle}.line{fill:none;stroke:#526581;stroke-width:3;marker-end:url(#arrow)}.dash{fill:none;stroke:#526581;stroke-width:3;stroke-dasharray:8 7;marker-end:url(#arrow)}.title{font:700 29px sans-serif;fill:#182230}
+    </style>
+  </defs>
+  <rect width="1200" height="520" fill="#fff"/><text class="title" x="45" y="48">소규모 그룹 채팅 팬아웃</text>
+  <rect class="box client" x="45" y="195" width="145" height="85"/><text class="label" x="117" y="230">발신자 A</text><text class="small" x="117" y="257">그룹 메시지</text>
+  <rect class="box" x="260" y="195" width="185" height="85"/><text class="label" x="352" y="230">채팅 서버</text><text class="small" x="352" y="257">저장 · 구성원 조회</text>
+  <rect class="box" x="520" y="85" width="200" height="85"/><text class="label" x="620" y="120">채널 메시지 이력</text><text class="small" x="620" y="147">메시지 ID 순서로 저장</text>
+  <rect class="box queue" x="520" y="195" width="200" height="85"/><text class="label" x="620" y="230">구성원별 대기열</text><text class="small" x="620" y="257">수신자마다 ID 전달</text>
+  <rect class="box client" x="845" y="75" width="150" height="80"/><text class="label" x="920" y="108">수신자 B</text><text class="small" x="920" y="135">동기화 기준으로 조회</text>
+  <rect class="box client" x="845" y="195" width="150" height="80"/><text class="label" x="920" y="228">수신자 C</text><text class="small" x="920" y="255">동기화 기준으로 조회</text>
+  <rect class="box client" x="845" y="315" width="150" height="80"/><text class="label" x="920" y="348">수신자 D</text><text class="small" x="920" y="375">동기화 기준으로 조회</text>
+  <rect class="box" x="1040" y="190" width="135" height="95"/><text class="label" x="1107" y="225">각 채팅 서버</text><text class="small" x="1107" y="253">온라인 전달</text>
+  <path class="line" d="M190 237 L260 237"/><path class="line" d="M445 210 C485 185 485 140 520 130"/><path class="line" d="M445 237 L520 237"/>
+  <path class="line" d="M720 215 C775 190 785 130 845 115"/><path class="line" d="M720 237 L845 235"/><path class="line" d="M720 260 C775 285 785 350 845 355"/>
+  <path class="dash" d="M995 115 C1030 130 1035 195 1040 215"/><path class="dash" d="M995 235 L1040 235"/><path class="dash" d="M995 355 C1030 340 1035 280 1040 260"/>
+  <text class="small" x="620" y="335">작은 그룹은 구성원 수만큼 쓰기 작업을 나누기 쉽다</text>
+  <text class="small" x="620" y="375">그룹이 커지면 쓰기 팬아웃 비용과 읽기 조합 비용을 함께 비교한다</text>
+</svg>
