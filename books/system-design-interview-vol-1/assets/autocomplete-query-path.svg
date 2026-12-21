@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="500" viewBox="0 0 1250 500" role="img" aria-labelledby="title desc">
+  <title id="title">자동완성 질의 처리 경로</title>
+  <desc id="desc">클라이언트가 입력 접두어를 보내면 로드 밸런서와 API 서버를 거쳐 트라이 캐시를 조회한다. 캐시에 없으면 트라이 저장소에서 읽어 캐시에 넣고 후보를 반환한다.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526581"/></marker>
+    <style>
+      .box{fill:#f7f9fc;stroke:#526581;stroke-width:2;rx:14}.client{fill:#e8f2ff;stroke:#3973b9;stroke-width:2;rx:14}.label{font:600 20px sans-serif;fill:#1f2937;text-anchor:middle}.small{font:16px sans-serif;fill:#475569;text-anchor:middle}.line{stroke:#526581;stroke-width:3;fill:none;marker-end:url(#arrow)}.dash{stroke:#526581;stroke-width:3;stroke-dasharray:8 7;fill:none;marker-end:url(#arrow)}.title{font:700 29px sans-serif;fill:#182230}
+    </style>
+  </defs>
+  <rect width="1250" height="500" fill="#fff"/><text class="title" x="45" y="48">자동완성 질의 흐름</text>
+  <rect class="client" x="40" y="180" width="180" height="100" rx="14"/><text class="label" x="130" y="220">클라이언트</text><text class="small" x="130" y="250">접두어 요청</text>
+  <rect class="box" x="285" y="180" width="180" height="100" rx="14"/><text class="label" x="375" y="220">로드 밸런서</text><text class="small" x="375" y="250">질의 분산</text>
+  <rect class="box" x="530" y="180" width="180" height="100" rx="14"/><text class="label" x="620" y="220">API 서버</text><text class="small" x="620" y="250">접두어 정규화</text>
+  <rect class="client" x="825" y="100" width="200" height="100" rx="14"/><text class="label" x="925" y="140">트라이 캐시</text><text class="small" x="925" y="170">빠른 후보 조회</text>
+  <rect class="box" x="825" y="300" width="200" height="100" rx="14"/><text class="label" x="925" y="340">트라이 저장소</text><text class="small" x="925" y="370">캐시 누락 때 조회</text>
+  <path class="line" d="M220 230L285 230"/><path class="line" d="M465 230L530 230"/><path class="line" d="M710 205C760 180 770 150 825 150"/>
+  <path class="dash" d="M825 180C770 225 770 330 825 345"/><text class="small" x="770" y="285">캐시 누락</text>
+  <path class="line" d="M925 300L925 200"/><text class="small" x="980" y="255">결과 적재</text>
+  <path class="dash" d="M825 120C750 70 360 70 130 180"/><text class="small" x="490" y="88">후보 응답</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="500" viewBox="0 0 1250 500" role="img" aria-labelledby="title desc">
+  <title id="title">트라이와 최근 검색어 변경분을 합치는 설계</title>
+  <desc id="desc">정기 생성한 기본 트라이와 최근 검색어 빈도 집계를 작은 변경분으로 유지한다. 질의 API는 두 데이터에서 같은 접두어 후보를 모아 순위를 합쳐 반환한다.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526581"/></marker>
+    <style>
+      .box{fill:#f7f9fc;stroke:#526581;stroke-width:2;rx:14}.accent{fill:#e8f2ff;stroke:#3973b9;stroke-width:2;rx:14}.label{font:600 20px sans-serif;fill:#1f2937;text-anchor:middle}.small{font:16px sans-serif;fill:#475569;text-anchor:middle}.line{stroke:#526581;stroke-width:3;fill:none;marker-end:url(#arrow)}.title{font:700 29px sans-serif;fill:#182230}
+    </style>
+  </defs>
+  <rect width="1250" height="500" fill="#fff"/><text class="title" x="45" y="48">최근 검색어를 빠르게 반영하기</text>
+  <rect class="box" x="55" y="115" width="245" height="105" rx="14"/><text class="label" x="177" y="157">기본 트라이</text><text class="small" x="177" y="187">전체 검색어의 기준 버전</text>
+  <rect class="box" x="55" y="295" width="245" height="105" rx="14"/><text class="label" x="177" y="337">최근 빈도 집계</text><text class="small" x="177" y="367">새로 뜨는 검색어</text>
+  <rect class="accent" x="405" y="205" width="225" height="105" rx="14"/><text class="label" x="517" y="247">변경분 인덱스</text><text class="small" x="517" y="277">접두어별 후보</text>
+  <rect class="accent" x="760" y="205" width="215" height="105" rx="14"/><text class="label" x="867" y="247">질의 API</text><text class="small" x="867" y="277">후보 합치기 · 순위 계산</text>
+  <rect class="box" x="1080" y="205" width="150" height="105" rx="14"/><text class="label" x="1155" y="247">상위 후보</text><text class="small" x="1155" y="277">클라이언트 응답</text>
+  <path class="line" d="M300 165C430 85 650 100 760 225"/><path class="line" d="M300 347C350 347 355 295 405 280"/>
+  <path class="line" d="M630 257L760 257"/><path class="line" d="M975 257L1080 257"/>
+  <text class="small" x="510" y="112">기본 트라이 후보</text>
+  <text class="small" x="620" y="445">변경분은 별도로 갱신하고, 질의 때 기본 버전과 필요한 후보만 합친다</text>
+</svg>

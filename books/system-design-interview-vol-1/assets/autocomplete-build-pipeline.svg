@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="460" viewBox="0 0 1300 460" role="img" aria-labelledby="title desc">
+  <title id="title">인기 검색어 트라이 생성 흐름</title>
+  <desc id="desc">검색 요청 로그를 집계해 검색어 빈도를 만들고, 빌드 작업이 버전이 붙은 트라이 스냅샷을 생성해 저장소와 질의 캐시에 게시한다.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526581"/></marker>
+    <style>
+      .box{fill:#f7f9fc;stroke:#526581;stroke-width:2;rx:14}.cache{fill:#e8f2ff;stroke:#3973b9;stroke-width:2;rx:14}.label{font:600 20px sans-serif;fill:#1f2937;text-anchor:middle}.small{font:16px sans-serif;fill:#475569;text-anchor:middle}.line{stroke:#526581;stroke-width:3;fill:none;marker-end:url(#arrow)}.title{font:700 29px sans-serif;fill:#182230}
+    </style>
+  </defs>
+  <rect width="1300" height="460" fill="#fff"/><text class="title" x="45" y="48">검색어 집계와 트라이 게시</text>
+  <rect class="box" x="35" y="160" width="175" height="105" rx="14"/><text class="label" x="122" y="202">검색 요청 로그</text><text class="small" x="122" y="232">접두어 입력 기록</text>
+  <rect class="box" x="270" y="160" width="175" height="105" rx="14"/><text class="label" x="357" y="202">집계 작업</text><text class="small" x="357" y="232">빈도·기간 계산</text>
+  <rect class="box" x="505" y="160" width="175" height="105" rx="14"/><text class="label" x="592" y="202">빈도 데이터</text><text class="small" x="592" y="232">검색어별 점수</text>
+  <rect class="box" x="740" y="160" width="185" height="105" rx="14"/><text class="label" x="832" y="202">트라이 빌드</text><text class="small" x="832" y="232">새 버전 생성</text>
+  <rect class="box" x="985" y="90" width="220" height="100" rx="14"/><text class="label" x="1095" y="132">트라이 저장소</text><text class="small" x="1095" y="160">버전 스냅샷</text>
+  <rect class="cache" x="985" y="255" width="220" height="100" rx="14"/><text class="label" x="1095" y="297">질의 캐시</text><text class="small" x="1095" y="325">활성 버전 제공</text>
+  <path class="line" d="M210 212L270 212"/><path class="line" d="M445 212L505 212"/><path class="line" d="M680 212L740 212"/>
+  <path class="line" d="M925 190C955 170 955 140 985 140"/><path class="line" d="M1095 190L1095 255"/>
+  <text class="small" x="1095" y="405">스냅샷 검증 뒤 캐시의 활성 버전을 전환</text>
+</svg>

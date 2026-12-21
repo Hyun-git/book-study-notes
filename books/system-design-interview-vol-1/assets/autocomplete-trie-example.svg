@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">트라이에서 접두어 후보 찾기</title>
+  <desc id="desc">루트에서 c와 a 노드까지 접두어 ca를 따라가고, 하위의 r, t, n 가지로 car, cat, can 후보를 찾는다. ca 노드에는 자주 쓰는 후보 목록을 캐시할 수 있다.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526581"/></marker>
+    <style>
+      .edge{stroke:#526581;stroke-width:3;fill:none}.active{stroke:#3973b9;stroke-width:4;fill:none}.node{fill:#fff;stroke:#526581;stroke-width:3}.hot{fill:#e8f2ff;stroke:#3973b9;stroke-width:3}.text{font:600 20px sans-serif;fill:#1f2937;text-anchor:middle}.small{font:16px sans-serif;fill:#475569;text-anchor:middle}.title{font:700 29px sans-serif;fill:#182230}
+    </style>
+  </defs>
+  <rect width="1200" height="500" fill="#fff"/><text class="title" x="45" y="48">트라이 접두어 검색 예시</text>
+  <path class="active" d="M120 250L260 250L400 250"/><path class="edge" d="M400 250L570 135M400 250L570 250M400 250L570 365"/>
+  <circle class="node" cx="120" cy="250" r="30"/><circle class="hot" cx="260" cy="250" r="30"/><circle class="hot" cx="400" cy="250" r="30"/>
+  <circle class="node" cx="570" cy="135" r="30"/><circle class="node" cx="570" cy="250" r="30"/><circle class="node" cx="570" cy="365" r="30"/>
+  <text class="small" x="120" y="315">루트</text><text class="text" x="260" y="257">c</text><text class="text" x="400" y="257">a</text>
+  <text class="text" x="570" y="142">r</text><text class="text" x="570" y="257">t</text><text class="text" x="570" y="372">n</text>
+  <rect class="hot" x="790" y="115" width="350" height="280" rx="16"/>
+  <text class="text" x="965" y="160">ca 노드의 후보 캐시</text>
+  <text class="small" x="965" y="205">완성된 검색어</text>
+  <text class="text" x="965" y="250">car</text><text class="text" x="965" y="295">cat</text><text class="text" x="965" y="340">can</text>
+  <path d="M430 250C565 455 690 430 790 330" stroke="#3973b9" stroke-width="3" stroke-dasharray="8 7" fill="none" marker-end="url(#arrow)"/>
+  <text class="small" x="590" y="455">입력한 접두어 아래에서 후보를 찾는다</text>
+</svg>
