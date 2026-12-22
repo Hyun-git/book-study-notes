@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="530" viewBox="0 0 1450 530" role="img" aria-labelledby="title desc">
+  <title id="title">비디오 트랜스코딩 작업의 DAG 예시</title>
+  <desc id="desc">입력 검증과 GOP 단위 분할 뒤 서로 독립적인 여러 화질 인코딩과 썸네일 생성이 병렬로 진행되고, 준비된 출력이 패키징되어 게시된다.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526581"/></marker>
+    <style>
+      .box{fill:#f7f9fc;stroke:#526581;stroke-width:2;rx:14}.accent{fill:#e8f2ff;stroke:#3973b9;stroke-width:2;rx:14}.state{fill:#fff5dc;stroke:#b58320;stroke-width:2;rx:14}.label{font:600 18px sans-serif;fill:#1f2937;text-anchor:middle}.small{font:15px sans-serif;fill:#475569;text-anchor:middle}.line{stroke:#526581;stroke-width:3;fill:none;marker-end:url(#arrow)}.title{font:700 29px sans-serif;fill:#182230}
+    </style>
+  </defs>
+  <rect width="1450" height="530" fill="#fff"/>
+  <text class="title" x="45" y="48">선행 작업이 끝난 분기만 병렬 실행</text>
+  <rect class="box" x="35" y="210" width="160" height="90" rx="14"/><text class="label" x="115" y="248">원본 비디오</text><text class="small" x="115" y="277">입력</text>
+  <rect class="box" x="250" y="210" width="165" height="90" rx="14"/><text class="label" x="332" y="248">검증</text><text class="small" x="332" y="277">형식 · 손상 확인</text>
+  <rect class="box" x="470" y="210" width="180" height="90" rx="14"/><text class="label" x="560" y="248">GOP 단위 분할</text><text class="small" x="560" y="277">키 프레임 경계</text>
+  <rect class="accent" x="735" y="80" width="205" height="80" rx="14"/><text class="label" x="837" y="114">저화질 인코딩</text><text class="small" x="837" y="140">출력 변형 A</text>
+  <rect class="accent" x="735" y="190" width="205" height="80" rx="14"/><text class="label" x="837" y="224">중화질 인코딩</text><text class="small" x="837" y="250">출력 변형 B</text>
+  <rect class="accent" x="735" y="300" width="205" height="80" rx="14"/><text class="label" x="837" y="334">고화질 인코딩</text><text class="small" x="837" y="360">출력 변형 C</text>
+  <rect class="box" x="735" y="410" width="205" height="80" rx="14"/><text class="label" x="837" y="444">썸네일 생성</text><text class="small" x="837" y="470">검증된 입력에서 추출</text>
+  <rect class="state" x="1070" y="180" width="185" height="150" rx="14"/><text class="label" x="1162" y="240">패키징</text><text class="small" x="1162" y="270">목록 · 출력 확인</text>
+  <rect class="state" x="1290" y="210" width="130" height="90" rx="14"/><text class="label" x="1355" y="248">게시</text><text class="small" x="1355" y="277">재생 가능</text>
+  <path class="line" d="M195 255L250 255"/><path class="line" d="M415 255L470 255"/>
+  <path class="line" d="M650 230C690 175 690 120 735 120"/><path class="line" d="M650 255L735 230"/><path class="line" d="M650 280C690 330 690 340 735 340"/>
+  <path class="line" d="M415 275C535 500 630 450 735 450"/>
+  <path class="line" d="M940 120C1000 120 1015 205 1070 210"/><path class="line" d="M940 230L1070 240"/><path class="line" d="M940 340C1000 340 1015 285 1070 280"/><path class="line" d="M940 450C1015 440 1030 315 1070 300"/>
+  <path class="line" d="M1255 255L1290 255"/>
+  <text class="small" x="705" y="515">실제 분기와 병합은 출력 형식과 작업 의존성에 따라 달라짐</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="650" viewBox="0 0 1500 650" role="img" aria-labelledby="title desc">
+  <title id="title">비디오 트랜스코딩 서비스 구성</title>
+  <desc id="desc">원본 저장소의 파일을 전처리기가 GOP와 DAG 작업으로 만들고 자원 관리자가 작업 서버에 배정한다. 출력과 완료 이벤트가 각각 저장소와 메타데이터 갱신 흐름으로 이어지고 CDN이 재생 파일을 전달한다.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526581"/></marker>
+    <style>
+      .box{fill:#f7f9fc;stroke:#526581;stroke-width:2;rx:14}.client{fill:#e8f2ff;stroke:#3973b9;stroke-width:2;rx:14}.state{fill:#fff5dc;stroke:#b58320;stroke-width:2;rx:14}.group{fill:#f1f5f9;stroke:#526581;stroke-width:2;stroke-dasharray:7 5;rx:16}.label{font:600 18px sans-serif;fill:#1f2937;text-anchor:middle}.small{font:15px sans-serif;fill:#475569;text-anchor:middle}.line{stroke:#526581;stroke-width:3;fill:none;marker-end:url(#arrow)}.dash{stroke:#526581;stroke-width:3;stroke-dasharray:8 7;fill:none;marker-end:url(#arrow)}.title{font:700 29px sans-serif;fill:#182230}
+    </style>
+  </defs>
+  <rect width="1500" height="650" fill="#fff"/>
+  <text class="title" x="45" y="48">트랜스코딩 작업 분배와 완료 처리</text>
+  <rect class="box" x="35" y="145" width="175" height="95" rx="14"/><text class="label" x="122" y="183">원본 저장소</text><text class="small" x="122" y="212">업로드 비디오</text>
+  <rect class="box" x="265" y="145" width="205" height="95" rx="14"/><text class="label" x="367" y="183">전처리기</text><text class="small" x="367" y="212">검증 · GOP 분할 · DAG 생성</text>
+  <rect class="box" x="525" y="145" width="180" height="95" rx="14"/><text class="label" x="615" y="183">DAG 스케줄러</text><text class="small" x="615" y="212">준비된 작업 선택</text>
+  <rect class="group" x="755" y="100" width="260" height="185" rx="16"/><text class="label" x="885" y="130">자원 관리자</text>
+  <rect class="state" x="780" y="150" width="210" height="46" rx="10"/><text class="small" x="885" y="179">작업 큐 · 작업 서버 가용 큐</text>
+  <rect class="state" x="780" y="215" width="210" height="46" rx="10"/><text class="small" x="885" y="244">실행 큐 · 작업 스케줄러</text>
+  <rect class="box" x="1065" y="145" width="175" height="95" rx="14"/><text class="label" x="1152" y="183">작업 서버</text><text class="small" x="1152" y="212">인코딩 · 후처리</text>
+  <rect class="box" x="1280" y="145" width="180" height="95" rx="14"/><text class="label" x="1370" y="183">임시 저장소</text><text class="small" x="1370" y="212">중간 결과 · 캐시</text>
+  <path class="line" d="M210 192L265 192"/><path class="line" d="M470 192L525 192"/><path class="line" d="M705 192L755 192"/><path class="line" d="M1015 192L1065 192"/><path class="line" d="M1240 192L1280 192"/>
+  <rect class="box" x="1280" y="330" width="180" height="90" rx="14"/><text class="label" x="1370" y="367">출력 저장소</text><text class="small" x="1370" y="396">재생용 파일 · 목록</text>
+  <rect class="client" x="35" y="400" width="175" height="90" rx="14"/><text class="label" x="122" y="437">사용자 단말</text><text class="small" x="122" y="466">상태 확인 · 재생</text>
+  <rect class="box" x="520" y="400" width="200" height="90" rx="14"/><text class="label" x="620" y="437">메타데이터 DB · 캐시</text><text class="small" x="620" y="466">재생 준비 상태</text>
+  <rect class="state" x="790" y="400" width="200" height="90" rx="14"/><text class="label" x="890" y="437">완료 핸들러</text><text class="small" x="890" y="466">검증 · 상태 갱신</text>
+  <rect class="state" x="1065" y="400" width="175" height="90" rx="14"/><text class="label" x="1152" y="437">완료 이벤트 큐</text><text class="small" x="1152" y="466">작업 결과 전달</text>
+  <rect class="client" x="1280" y="510" width="180" height="90" rx="14"/><text class="label" x="1370" y="547">CDN</text><text class="small" x="1370" y="576">세그먼트 캐시 전달</text>
+  <path class="line" d="M1370 240L1370 330"/><path class="line" d="M1152 240L1152 400"/>
+  <path class="line" d="M1065 445L990 445"/><path class="line" d="M790 445L720 445"/>
+  <path class="dash" d="M890 400C760 315 185 315 122 400"/><text class="small" x="500" y="305">완료 상태 · 알림</text>
+  <path class="dash" d="M120 490C240 615 1110 615 1280 565"/>
+  <path class="line" d="M1370 420L1370 510"/>
+</svg>

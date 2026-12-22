@@ -6,7 +6,7 @@
 
 | 책 | 진행 상태 | 계획 및 기록 |
 |---|---|---|
-| [가상 면접 사례로 배우는 대규모 시스템 설계 기초 1권](books/system-design-interview-vol-1/README.md) | 진행 중 | [일주일 계획](books/system-design-interview-vol-1/study-plans/2026-11-30-to-2026-12-06.md) · [1장 기록](books/system-design-interview-vol-1/1.md) · [2일차 기록](books/system-design-interview-vol-1/2.md) · [3일차 기록 (4~5장)](books/system-design-interview-vol-1/3.md) · [4일차 기록 (6~7장)](books/system-design-interview-vol-1/4.md) · [5일차 기록 (8~9장)](books/system-design-interview-vol-1/5.md) · [6일차 기록 (10~11장)](books/system-design-interview-vol-1/6.md) · [7일차 기록 (12장)](books/system-design-interview-vol-1/7.md) · [8일차 기록 (13~14장)](books/system-design-interview-vol-1/8.md) |
+| [가상 면접 사례로 배우는 대규모 시스템 설계 기초 1권](books/system-design-interview-vol-1/README.md) | 완독 | [일주일 계획](books/system-design-interview-vol-1/study-plans/2026-11-30-to-2026-12-06.md) · [1장 기록](books/system-design-interview-vol-1/1.md) · [2일차 기록](books/system-design-interview-vol-1/2.md) · [3일차 기록 (4~5장)](books/system-design-interview-vol-1/3.md) · [4일차 기록 (6~7장)](books/system-design-interview-vol-1/4.md) · [5일차 기록 (8~9장)](books/system-design-interview-vol-1/5.md) · [6일차 기록 (10~11장)](books/system-design-interview-vol-1/6.md) · [7일차 기록 (12장)](books/system-design-interview-vol-1/7.md) · [8일차 기록 (13장 자동완성·15장 구글 드라이브)](books/system-design-interview-vol-1/8.md) · [9일차 기록 (14장 유튜브)](books/system-design-interview-vol-1/9.md) |
 
 ## 기록 방법
 
